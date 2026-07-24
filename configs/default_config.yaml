@@ -1,0 +1,33 @@
+system:
+  device: "cuda"
+  seed: 42
+  log_level: "INFO"
+
+paths:
+  checkpoints_dir: "./checkpoints"
+  output_dir: "./outputs"
+
+preprocessing:
+  target_size: [512, 512]
+  normalize_mean: [0.485, 0.456, 0.406]
+  normalize_std: [0.229, 0.224, 0.225]
+  padding_mode: "reflect"
+
+pose_estimation:
+  min_detection_confidence: 0.5
+  min_tracking_confidence: 0.5
+
+interpolation:
+  model_name: "rife"
+  exp_factor: 2
+
+diffusion:
+  model_id: "stabilityai/stable-video-diffusion-img2vid-xt"
+  num_inference_steps: 25
+
+lip_sync:
+  checkpoint_path: "./checkpoints/wav2lip_gan.pth"
+
+rendering:
+  fps: 30
+  codec: "libx264"
